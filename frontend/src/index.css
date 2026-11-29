@@ -1,0 +1,75 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans:wght@300;400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+/* Priestacy calligraphic font (used exclusively on opening loading screen) */
+@font-face {
+  font-family: 'Priestacy';
+  src: url('/fonts/Priestacy.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Force Krea-style Inter & Noto Sans font universally */
+*, *::before, *::after, html, body, div, span, h1, h2, h3, h4, h5, h6, p, a, label, table, th, td, tbody, thead, tr, button, input, select, textarea, option, optgroup {
+  font-family: 'Inter', 'Noto Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+}
+
+.font-priestacy {
+  font-family: 'Priestacy', cursive, sans-serif !important;
+}
+
+body {
+  background-color: #09090b;
+  color: #f4f4f5;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  font-family: 'Inter', 'Noto Sans', sans-serif !important;
+}
+
+/* Krea Elevated Dark Card Surfaces */
+.krea-card {
+  background-color: #121215;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.krea-card-hover:hover {
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+/* Laser scan line for inference */
+@keyframes beam-scan {
+  0% {
+    top: 0%;
+    opacity: 0.3;
+  }
+  50% {
+    top: 96%;
+    opacity: 0.9;
+  }
+  100% {
+    top: 0%;
+    opacity: 0.3;
+  }
+}
+
+.animate-beam-scan {
+  animation: beam-scan 2.4s ease-in-out infinite;
+}
+
+/* Minimal Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #09090b;
+}
+::-webkit-scrollbar-thumb {
+  background: #27272a;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3f3f46;
+}
