@@ -1,16 +1,7 @@
 <div align="center">
 
-# 📷 LuxAdapt Studio
+# LuxAdapt Studio
 ### Uncertainty-Guided Adaptive Diffusion for Real-Time Low-Light Image Restoration
-
-[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg?logo=python&logoColor=white)](https://www.python.org/)
-[![PyTorch](https://img.shields.io/badge/PyTorch-2.0%2B-EE4C2C.svg?logo=pytorch&logoColor=white)](https://pytorch.org/)
-[![Diffusers](https://img.shields.io/badge/HuggingFace-Diffusers-orange.svg?logo=huggingface&logoColor=white)](https://github.com/huggingface/diffusers)
-[![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688.svg?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
-[![React 19](https://img.shields.io/badge/React-19-61DAFB.svg?logo=react&logoColor=black)](https://react.dev/)
-[![Tailwind CSS v4](https://img.shields.io/badge/Tailwind-CSS%20v4-38B2AC.svg?logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-
 <br/>
 
 > **LuxAdapt Studio** dynamically bridges the trade-off between inference speed and perceptual restoration quality in diffusion-based low-light image enhancement. By quantifying residual uncertainty during early denoising iterations, LuxAdapt adapts sampling trajectories on the fly—stopping cleanly on well-behaved regions or refining difficult, noisy shadows.
@@ -26,9 +17,9 @@
 ## 🌟 Highlights & Key Features
 
 * **⚡ Uncertainty-Guided Adaptive Sampling**: Dynamically computes step-wise variance $\tau$. Smooth, recoverable regions exit early at **5 steps (~288 ms)**, while severe noise and deep shadows trigger **adaptive refinement (7–13 steps)**.
-* **🎯 55.7% Latency Reduction**: Delivers superior perceptual quality (SSIM & LPIPS) at less than half the computational cost of traditional 20-step diffusion pipelines.
-* **🔄 Advanced Sampler Support**: Seamlessly switch between **DDIM** and accelerated **DPM-Solver++** sampling schedules.
-* **🎨 Modern Web Studio**: High-performance, minimalist UI inspired by state-of-the-art creative suites:
+* **55.7% Latency Reduction**: Delivers superior perceptual quality (SSIM & LPIPS) at less than half the computational cost of traditional 20-step diffusion pipelines.
+* **Advanced Sampler Support**: Seamlessly switch between **DDIM** and accelerated **DPM-Solver++** sampling schedules.
+* **Modern Web Studio**: High-performance, minimalist UI inspired by state-of-the-art creative suites:
   * **Interactive Split Slider & Side-by-Side Views** with pixel-perfect clipped comparisons.
   * **Clipboard Integration**: Press <kbd>Ctrl</kbd> + <kbd>V</kbd> anywhere or click **Paste** to ingest images instantly.
   * **One-Click Export & Clipboard Copy**: Copy enhanced outputs directly into slides or messaging tools.
@@ -36,7 +27,7 @@
 
 ---
 
-## 📸 Interface Preview
+## Interface Preview
 
 ### 1. Interactive Split Slider View (Early Stop Mode)
 In well-behaved illumination contexts, the model detects low uncertainty ($\tau = 0.000014$) and successfully executes an **Early Stop at 5 steps in 288.4 ms**, restoring vivid color fidelity and natural contrast.
@@ -56,7 +47,7 @@ When processing challenging, heavily degraded inputs (e.g., from the **LOL-v2 Re
 
 ---
 
-## 🔬 Method & Technical Architecture
+## Method & Technical Architecture
 
 ```
                        ┌─────────────────────────────┐
@@ -98,7 +89,7 @@ At iteration $t = t_{\text{check}}$, the system estimates the variance $\tau$ of
 
 ---
 
-## 📊 Quantitative Benchmark Results
+## Quantitative Benchmark Results
 
 Evaluated on the **LOL-v2 Real Test Split** benchmark:
 
@@ -114,7 +105,7 @@ Evaluated on the **LOL-v2 Real Test Split** benchmark:
 
 ---
 
-## 📁 Repository Structure
+## Repository Structure
 
 ```
 Adaptive-Diffusion/
@@ -148,7 +139,7 @@ Adaptive-Diffusion/
 
 ---
 
-## 🚀 Quickstart Guide
+## Quickstart Guide
 
 ### Prerequisites
 - **Python**: 3.10 or higher
@@ -207,7 +198,7 @@ cd Adaptive-Diffusion
 
 ---
 
-## 💻 Standalone Python Inference
+## Standalone Python Inference
 
 You can also run inference programmatically without the web interface:
 
@@ -236,7 +227,7 @@ enhanced_img.save("restored_output.png")
 
 ---
 
-## 🛠️ API Reference
+## API Reference
 
 ### `POST /restore`
 Enhances an uploaded image using the selected adaptive diffusion configuration.
@@ -265,12 +256,3 @@ Enhances an uploaded image using the selected adaptive diffusion configuration.
 
 ---
 
-## 🤝 Citation & Acknowledgments
-* Trained on the **LOL-v2 Real** dataset.
-* Built using [Hugging Face Diffusers](https://github.com/huggingface/diffusers) and [PyTorch](https://pytorch.org/).
-* Frontend designed with [Vite](https://vitejs.dev/), [React](https://react.dev/), and [Tailwind CSS](https://tailwindcss.com/).
-
----
-
-## 📄 License
-This project is released under the [MIT License](LICENSE).
