@@ -14,9 +14,9 @@
 
 ---
 
-## 🌟 Highlights & Key Features
+##  Highlights & Key Features
 
-* **⚡ Uncertainty-Guided Adaptive Sampling**: Dynamically computes step-wise variance $\tau$. Smooth, recoverable regions exit early at **5 steps (~288 ms)**, while severe noise and deep shadows trigger **adaptive refinement (7–13 steps)**.
+* **Uncertainty-Guided Adaptive Sampling**: Dynamically computes step-wise variance $\tau$. Smooth, recoverable regions exit early at **5 steps (~288 ms)**, while severe noise and deep shadows trigger **adaptive refinement (7–13 steps)**.
 * **55.7% Latency Reduction**: Delivers superior perceptual quality (SSIM & LPIPS) at less than half the computational cost of traditional 20-step diffusion pipelines.
 * **Advanced Sampler Support**: Seamlessly switch between **DDIM** and accelerated **DPM-Solver++** sampling schedules.
 * **Modern Web Studio**: High-performance, minimalist UI inspired by state-of-the-art creative suites:
